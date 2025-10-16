@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教学楼教室设施管理系统</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* 通用样式 */
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        h1, h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .back-link {
+            display: inline-block;
+            color: #3498db;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 首页样式 */
+        .building {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .classrooms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .classroom-link {
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        .classroom-link:hover {
+            background: #2980b9;
+        }
+
+        /* 教室详情页样式 */
+        .facility-info {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .facility-info p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .images-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .image-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .classroom-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .classroom-image:hover {
+            transform: scale(1.02);
+        }
+        .no-images {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 8px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <!-- 首页（教室列表） -->
+    <div id="home" class="section active">
+        <h1>教学楼教室列表</h1>
+
+        <!-- B楼教室 -->
+        <div class="building">
+            <h2>B楼</h2>
+            <div class="classrooms">
+                <div class="classroom-link" onclick="showClassroom('B_302')">302教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_303')">303教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_304')">304教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_305')">305教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_306')">306教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_307')">307教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_308')">308教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_309')">309教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_310')">310教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_311')">311教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_402')">402教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_403')">403教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_404')">404教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_405')">405教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_406')">406教室</div>
+                <div class="classroom-link" onclick="showClassroom('B_407')">407教室</div>
+            </div>
+        </div>
+
+        <!-- E3楼教室 -->
+        <div class="building">
+            <h2>E3楼</h2>
+            <div class="classrooms">
+                <div class="classroom-link" onclick="showClassroom('E3_402')">402教室</div>
+                <div class="classroom-link" onclick="showClassroom('E3_403')">403教室</div>
+                <div class="classroom-link" onclick="showClassroom('E3_405')">405教室</div>
+                <div class="classroom-link" onclick="showClassroom('E3_406')">406教室</div>
+                <div class="classroom-link" onclick="showClassroom('E3_408')">408教室</div>
+                <div class="classroom-link" onclick="showClassroom('E3_409')">409教室</div>
+                <div class="classroom-link" onclick="showClassroom('E3_410')">410教室</div>
+                <div class="classroom-link" onclick="showClassroom('E3_305')">305教室</div>
+                <div class="classroom-link" onclick="showClassroom('E3_307')">307教室</div>
+            </div>
+        </div>
+
+        <!-- D楼教室 -->
+        <div class="building">
+            <h2>D楼</h2>
+            <div class="classrooms">
+                <div class="classroom-link" onclick="showClassroom('D_331')">331教室</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- B楼教室详情 -->
+    <div id="B_302" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼302教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>前门关不严</p>
+            <p><strong>空调状态：</strong>有</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_302/B-302_compressed.jpg" alt="B楼302教室闸开关图片1" class="classroom-image">
+            </div>
+            <div class="image-item">
+                <img src="images/B_302/img2.jpg" alt="B楼302教室闸开关图片2" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_303" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼303教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>后门无法锁</p>
+            <p><strong>空调状态：</strong>无</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B-303/B-303_compressed.jpg" alt="B楼303教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_304" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼304教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>前门关不严</p>
+            <p><strong>空调状态：</strong>无</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_304/B-304_compressed.jpg" alt="B楼304教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_305" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼305教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>前后门无法关闭</p>
+            <p><strong>空调状态：</strong>无</p>
+            <p><strong>闸开关状态：</strong>总闸被锁</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="no-images">
+            <p>该教室暂无闸开关图片</p>
+        </div>
+    </div>
+
+    <div id="B_306" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼306教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>后门无法关闭</p>
+            <p><strong>空调状态：</strong>无</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_306/B-306_compressed.jpg" alt="B楼306教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_307" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼307教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>前门无法关闭</p>
+            <p><strong>空调状态：</strong>无</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_307/B-307_compressed.jpg" alt="B楼307教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_308" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼308教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>门窗可关闭</p>
+            <p><strong>空调状态：</strong>无</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_308/B-308_compressed.jpg" alt="B楼308教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_309" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼309教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>门窗可关闭</p>
+            <p><strong>空调状态：</strong>有</p>
+            <p><strong>闸开关状态：</strong>总闸被锁</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="no-images">
+            <p>该教室暂无闸开关图片</p>
+        </div>
+    </div>
+
+    <div id="B_310" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼310教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>前后门无法关闭</p>
+            <p><strong>空调状态：</strong>有</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_310/B-310_compressed.jpg" alt="B楼310教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_311" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼311教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>门窗可关闭</p>
+            <p><strong>空调状态：</strong>有</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_311/B-311_compressed.jpg" alt="B楼311教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_402" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼402教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>门窗可关闭</p>
+            <p><strong>空调状态：</strong>有</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_402/B-402_compressed.jpg" alt="B楼402教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_403" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼403教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>前门无法关闭</p>
+            <p><strong>空调状态：</strong>有</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_403/B-403_compressed.jpg" alt="B楼403教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_404" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼404教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>前门门锁故障</p>
+            <p><strong>空调状态：</strong>有</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_404/B-404_compressed.jpg" alt="B楼404教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_405" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼405教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>前门无法关闭</p>
+            <p><strong>空调状态：</strong>有</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_405/B-405_compressed.jpg" alt="B楼405教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_406" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼406教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>门窗可关闭</p>
+            <p><strong>空调状态：</strong>有</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_406/B-406_compressed.jpg" alt="B楼406教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="B_407" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>B楼407教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>前门无法关闭</p>
+            <p><strong>空调状态：</strong>有</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/B_407/B-407_compressed.jpg" alt="B楼407教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <!-- E3楼教室详情 -->
+    <div id="E3_402" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>E3楼402教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>完好</p>
+            <p><strong>空调状态：</strong>正常</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/E3_402/E-3-402_compressed.jpg" alt="E3楼402教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="E3_403" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>E3楼403教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>后门无法关闭</p>
+            <p><strong>空调状态：</strong>正常</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/E3_403/E-3-403_compressed.jpg" alt="E3楼403教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="E3_405" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>E3楼405教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>门锁正常</p>
+            <p><strong>空调状态：</strong>正常</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/E3_405/E-3-405_compressed.jpg" alt="E3楼405教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="E3_406" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>E3楼406教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>后门无法关闭</p>
+            <p><strong>空调状态：</strong>正常</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/E3_406/E-3-406_compressed.jpg" alt="E3楼406教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="E3_408" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>E3楼408教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>完好</p>
+            <p><strong>空调状态：</strong>正常</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/E3_408/E-3-408_compressed.jpg" alt="E3楼408教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="E3_409" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>E3楼409教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>前后门无法锁</p>
+            <p><strong>空调状态：</strong>正常</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/E3_409/E-3-409_compressed.jpg" alt="E3楼409教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="E3_410" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>E3楼410教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>完好</p>
+            <p><strong>空调状态：</strong>正常</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/E3_410/E-3-410_compressed.jpg" alt="E3楼410教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="E3_305" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>E3楼305教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>前后门故障</p>
+            <p><strong>空调状态：</strong>无</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/E3_305/E-3-305_compressed.jpg" alt="E3楼305教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="E3_307" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>E3楼307教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>门锁正常</p>
+            <p><strong>空调状态：</strong>无</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/E3_307/E-3-307_compressed.jpg" alt="E3楼307教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <!-- D楼教室详情 -->
+    <div id="D_331" class="section">
+        <a href="#" class="back-link" onclick="showHome()">← 返回教学楼列表</a>
+        <h1>D楼331教室</h1>
+
+        <div class="facility-info">
+            <h2>教室设施状态</h2>
+            <p><strong>门窗状态：</strong>正常</p>
+            <p><strong>空调状态：</strong>正常</p>
+            <p><strong>闸开关状态：</strong>已上传图片</p>
+        </div>
+
+        <h2>闸开关图片</h2>
+        <div class="images-container">
+            <div class="image-item">
+                <img src="images/D_331/D-331_compressed.jpg" alt="D楼331教室闸开关图片1" class="classroom-image">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 显示教室详情
+        function showClassroom(classroomId) {
+            // 隐藏所有区域
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // 显示目标教室区域
+            document.getElementById(classroomId).classList.add('active');
+        }
+
+        // 返回首页
+        function showHome() {
+            // 隐藏所有区域
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // 显示首页
+            document.getElementById('home').classList.add('active');
+        }
+    </script>
+</body>
+</html>
